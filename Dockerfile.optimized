@@ -1,27 +1,20 @@
-﻿# Этап 1: Сборка зависимостей
-FROM python:3.9-alpine AS builder
+﻿FROM python:3.9-alpine AS builder
 
 WORKDIR /app
 COPY requirements.txt .
 
-# Установка зависимостей во временную папку
 RUN pip install --user --no-cache-dir -r requirements.txt
 
-# Этап 2: Финальный образ
 FROM python:3.9-alpine
 
 WORKDIR /app
 
-# Копируем установленные пакеты из первого этапа
 COPY --from=builder /root/.local /root/.local
 
-# Копируем код приложения
 COPY app.py .
 
-# Обновляем PATH для поиска пакетов
 ENV PATH=/root/.local/bin:$PATH
 
-# Создаем непривилегированного пользователя (безопасность)
 RUN adduser -D -u 1000 appuser && chown -R appuser /app
 USER appuser
 

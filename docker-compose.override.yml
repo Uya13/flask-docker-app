@@ -3,11 +3,11 @@
 services:
   web:
     volumes:
-      - .:/app  # Монтируем код для горячей перезагрузки
+      - .:/app
     environment:
       FLASK_ENV: development
       FLASK_DEBUG: 1
-    command: python app.py  # Используем Flask dev сервер
+    command: python app.py
     ports:
       - "5000:5000"
-      - "5001:5001"  # Порт для дебаггера
+      - "5001:5001"
